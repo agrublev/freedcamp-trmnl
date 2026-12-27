@@ -1,0 +1,14 @@
+{
+  "name": "freedcamp-trmnl",
+  "version": "1.0.0",
+  "description": "Show your Freedcamp tasks on a TRMNL e-ink display",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "push": "node push.mjs",
+    "demo": "node push.mjs --demo",
+    "lists": "node push.mjs --lists",
+    "test": "node --test"
+  }
+}

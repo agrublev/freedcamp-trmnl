@@ -1,0 +1,36 @@
+<div style="font-family: Inter, 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; color: #000; background: #fff; width: 100%; height: 100%; box-sizing: border-box; padding: 18px 22px 14px; display: flex; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #000; padding-bottom: 9px;">
+    <span style="font-size: 22px; font-weight: 800; letter-spacing: 1px;">Freedcamp <span style="font-weight: 400; font-size: 16px; letter-spacing: 0;">/ {{ project | escape }}{% if list != "" %} · {{ list | escape }}{% endif %}</span></span>
+    <span style="font-size: 15px;">{{ date }}</span>
+  </div>
+
+  <div style="flex: 1; display: flex; gap: 22px; margin-top: 14px; min-height: 0;">
+    <div style="width: 150px; flex: none; display: flex; flex-direction: column; justify-content: space-between; border-right: 2px solid #000; padding-right: 18px;">
+      <div><div style="font-size: 44px; font-weight: 800; line-height: 1;">{{ stats.open }}</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-top: 4px;">OPEN TASKS</div></div>
+      <div><div style="font-size: 44px; font-weight: 800; line-height: 1;">{{ stats.today }}</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-top: 4px;">DO TODAY</div></div>
+      <div><div style="font-size: 44px; font-weight: 800; line-height: 1;">{{ stats.high }}</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-top: 4px;">HIGH PRIORITY</div></div>
+      <div><div style="font-size: 44px; font-weight: 800; line-height: 1;">{% if stats.overdue > 0 %}<span style="display: inline-block; background: #000; color: #fff; padding: 0 6px;">{{ stats.overdue }}</span>{% else %}0{% endif %}</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-top: 4px;">OVERDUE</div></div>
+    </div>
+
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; overflow: hidden;">
+      {% for section in sections %}
+      <div style="font-size: 13px; font-weight: 800; letter-spacing: 1.5px; border-bottom: 1px solid #000; padding-bottom: 3px; margin: {% if forloop.first %}0{% else %}8px{% endif %} 0 2px;">{{ section.name }}</div>
+      {% for task in section.tasks %}
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 17px; height: 23px; flex: none;">
+        <span style="width: 13px; height: 13px; flex: none; border: 2px solid #000;{% if task.started %} background: linear-gradient(135deg, #000 50%, #fff 50%);{% endif %}"></span>
+        <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;{% if task.priority == 3 %} font-weight: 700;{% endif %}">{{ task.title | escape }}</span>
+        {% if task.priority == 3 %}<span style="flex: none; font-size: 11px; font-weight: 800; letter-spacing: 1px; background: #000; color: #fff; padding: 2px 6px;">HIGH</span>{% elsif task.priority == 2 %}<span style="flex: none; font-size: 11px; font-weight: 800; letter-spacing: 1px; border: 1.5px solid #000; padding: 1px 5px;">MED</span>{% endif %}
+        {% if task.due != "" %}<span style="flex: none; font-size: 12px; font-weight: 700;{% if task.due == "Overdue" %} background: #000; color: #fff; padding: 2px 6px;{% else %} border: 1.5px solid #000; padding: 1px 5px;{% endif %}">{{ task.due }}</span>{% endif %}
+      </div>
+      {% endfor %}
+      {% else %}
+      <div style="font-size: 26px; font-weight: 700; margin: auto;">All done. Nothing open.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px; padding-top: 6px; border-top: 1px solid #000;">
+    <span>{% if more > 0 %}+{{ more }} more open tasks{% endif %}</span>
+    <span><span style="display: inline-block; width: 9px; height: 9px; border: 1.5px solid #000; background: linear-gradient(135deg, #000 50%, #fff 50%); vertical-align: -1px;"></span> in progress · updated {{ updated }}</span>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+name: Update TRMNL
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  push:
+    # Does nothing until you add the FREEDCAMP_PROJECT_ID variable.
+    if: ${{ vars.FREEDCAMP_PROJECT_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node push.mjs
+        env:
+          FREEDCAMP_API_KEY: ${{ secrets.FREEDCAMP_API_KEY }}
+          FREEDCAMP_API_SECRET: ${{ secrets.FREEDCAMP_API_SECRET }}
+          TRMNL_WEBHOOK_URL: ${{ secrets.TRMNL_WEBHOOK_URL }}
+          FREEDCAMP_PROJECT_ID: ${{ vars.FREEDCAMP_PROJECT_ID }}
+          FREEDCAMP_LIST_ID: ${{ vars.FREEDCAMP_LIST_ID }}
+          TZ: ${{ vars.TZ }}
