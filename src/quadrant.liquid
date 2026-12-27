@@ -1,0 +1,11 @@
+{% if error != "" or stats.open == 0 %}
+{% render "message", error: error %}
+{% else %}
+{% assign tasks = today | concat: next %}
+<div class="layout layout--col layout--stretch-x layout--top">
+  <div class="flex flex--col gap--small w--full">
+    {% for task in tasks limit: 7 %}{% render "task_row", task: task %}{% endfor %}
+  </div>
+</div>
+{% endif %}
+{% render "footer", source: source, updated: updated %}

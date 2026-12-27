@@ -1,0 +1,25 @@
+{% if error != "" or stats.open == 0 %}
+{% render "message", error: error %}
+{% else %}
+<div class="layout layout--col layout--stretch-x layout--top">
+  <div class="grid gap">
+    <div class="col col--span-3 gap--large">
+      {% render "stat", number: stats.open, name: "Open tasks", size: "value--large" %}
+      {% render "stat", number: stats.today, name: "Do today", size: "value--large" %}
+      {% render "stat", number: stats.high, name: "High priority", size: "value--large" %}
+      {% render "stat", number: stats.overdue, name: "Overdue", size: "value--large" %}
+    </div>
+    <div class="col col--span-9 gap--small">
+      {% if today.size > 0 %}
+      <span class="label label--underline">Do today</span>
+      {% for task in today %}{% render "task_row", task: task %}{% endfor %}
+      {% endif %}
+      {% if next.size > 0 %}
+      <span class="label label--underline">Up next</span>
+      {% for task in next %}{% render "task_row", task: task %}{% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% render "footer", source: source, updated: updated %}

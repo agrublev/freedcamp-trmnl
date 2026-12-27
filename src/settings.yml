@@ -1,0 +1,47 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: 3.4.8
+serverless_language: node
+refresh_interval_floor: '10'
+polling_url: https://raw.githubusercontent.com/agrublev/freedcamp-trmnl/master/package.json
+polling_headers: ''
+polling_body: ''
+id: 590009
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+custom_fields:
+- keyname: about
+  field_type: author_bio
+  name: About This Plugin
+  category: productivity,calendar
+  description: 'See your Freedcamp tasks on your desk without opening a tab. The screen shows what is due today or already late, then what comes next: tasks in progress first, then high priority, then the nearest due date. Counts show your open, high priority and overdue tasks. By default it shows the tasks assigned to you in every project. You can also pick one project, or a single task list inside it, which works well for a shared team screen. It fits all four TRMNL layouts, so you can place it next to your calendar or the weather. The plugin only reads from Freedcamp and never changes your tasks. Freedcamp is a free project management tool for teams, with tasks, calendars, milestones and more.'
+  github_url: https://github.com/agrublev/freedcamp-trmnl
+  learn_more_url: https://freedcamp.com
+- keyname: api_key
+  field_type: password
+  name: Freedcamp API key
+  description: Create a key on your <a href="https://freedcamp.com/manage/account#api" class="underline" target="_blank">Freedcamp account page</a>, under Integrations/API. Choose a key secured with an API secret.
+- keyname: api_secret
+  field_type: password
+  name: Freedcamp API secret
+  description: The secret shown next to your API key.
+- keyname: project
+  field_type: string
+  name: Project link
+  description: Leave empty to show tasks assigned to you in every project.
+  help_text: To show one project, open it in Freedcamp and paste the address from your browser.
+  placeholder: freedcamp.com/view/123456/tasks
+  optional: true
+- keyname: task_list
+  field_type: string
+  name: Task list name
+  description: Show one task list from that project. Needs a project link.
+  placeholder: This week
+  optional: true
+name: Freedcamp Tasks
+description: ''
+refresh_interval: 15

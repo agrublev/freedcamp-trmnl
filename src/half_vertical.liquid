@@ -1,0 +1,16 @@
+{% if error != "" or stats.open == 0 %}
+{% render "message", error: error %}
+{% else %}
+{% assign tasks = today | concat: next %}
+<div class="layout layout--col layout--stretch-x layout--top gap">
+  <div class="grid grid--cols-3 gap--small">
+    {% render "stat", number: stats.open, name: "Open", size: "value--base" %}
+    {% render "stat", number: stats.today, name: "Today", size: "value--base" %}
+    {% render "stat", number: stats.overdue, name: "Overdue", size: "value--base" %}
+  </div>
+  <div class="flex flex--col gap--small w--full">
+    {% for task in tasks limit: 14 %}{% render "task_row", task: task %}{% endfor %}
+  </div>
+</div>
+{% endif %}
+{% render "footer", source: source, updated: updated %}
